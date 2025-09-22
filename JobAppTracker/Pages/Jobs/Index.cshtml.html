@@ -1,0 +1,30 @@
+@page
+@model JobAppTracker.Pages.Jobs.IndexModel
+@{
+ViewData["Title"] = "Jobs";
+}
+<h1>Jobs</h1>
+<p><a class="btn btn-primary" asp-page="Create">Add Job</a></p>
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Company</th><th>Title</th><th>Status</th><th>Applied</th><th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var j in Model.Items)
+    {
+    <tr>
+        <td>@j.Company</td>
+        <td>@j.JobTitle</td>
+        <td>@j.Status</td>
+        <td>@j.DateApplied</td>
+        <td>
+            <a asp-page="Edit" asp-route-id="@j.AppID">Edit</a> |
+            <a asp-page="Details" asp-route-id="@j.AppID">Details</a> |
+            <a asp-page="Delete" asp-route-id="@j.AppID">Delete</a>
+        </td>
+    </tr>
+    }
+    </tbody>
+</table>

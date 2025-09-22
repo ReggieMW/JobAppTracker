@@ -1,0 +1,30 @@
+@model IEnumerable<JobAppTracker.Models.Job>
+
+<h2>Jobs</h2>
+
+<table>
+    <tr>
+        <th>AppID</th>
+        <th>JobTitle</th>
+        <th>Company</th>
+        <th>PostingURL</th>
+        <th>Status</th>
+        <th>DateApplied</th>
+        <th>InterviewAt</th>
+    </tr>
+    
+    @foreach (var job in @Model)
+    {
+        <tr>
+            <td>@job.AppID</td>
+            <td>@job.JobTitle</td>
+            <td>@job.Company</td>
+            <td>@job.PostingURL</td>
+            <td>@job.DateApplied</td>
+            <td>@job.InterviewAt</td>
+            <td>@job.Notes</td>
+            <td>@job.ContactName</td>
+            <td>@job.ContactEmail</td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,20 @@
+@page "{id:int}"
+@model JobAppTracker.Pages.Jobs.DetailsModel
+@{
+ViewData["Title"] = "Job Details";
+}
+<h1>Job Details</h1>
+<dl class="row">
+    <dt class="col-sm-3">Company</dt><dd class="col-sm-9">@Model.Item.Company</dd>
+    <dt class="col-sm-3">Title</dt><dd class="col-sm-9">@Model.Item.JobTitle</dd>
+    <dt class="col-sm-3">Status</dt><dd class="col-sm-9">@Model.Item.Status</dd>
+    <dt class="col-sm-3">Applied</dt><dd class="col-sm-9">@Model.Item.DateApplied</dd>
+    <dt class="col-sm-3">Interview</dt><dd class="col-sm-9">@Model.Item.InterviewAt</dd>
+    <dt class="col-sm-3">Posting</dt><dd class="col-sm-9"><a href="@Model.Item.PostingURL" target="_blank">@Model.Item.PostingURL</a></dd>
+    <dt class="col-sm-3">Contact</dt><dd class="col-sm-9">@Model.Item.ContactName (@Model.Item.ContactEmail)</dd>
+    <dt class="col-sm-3">Notes</dt><dd class="col-sm-9">@Model.Item.Notes</dd>
+</dl>
+<div class="mt-3">
+    <a class="btn btn-outline-secondary" asp-page="Edit" asp-route-id="@Model.Item.AppID">Edit</a>
+    <a class="btn btn-secondary" asp-page="Index">Back</a>
+</div>

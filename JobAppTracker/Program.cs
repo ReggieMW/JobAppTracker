@@ -1,7 +1,25 @@
+using System.Data;
+using Dapper;
+using JobAppTracker.Data;
+using MySql.Data.MySqlClient;
+using JobAppTracker.Models;
+
+SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
+SqlMapper.AddTypeHandler(new EnumStringTypeHandler<Job.AppStatus>());
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddScoped<IDbConnection>((s) =>
+{
+    IDbConnection conn = new MySqlConnection(builder.Configuration.GetConnectionString("JobAppTracker"));
+    conn.Open();
+    return conn;
+});
+
+builder.Services.AddTransient<IJobRepository, JobRepository>();
 
 var app = builder.Build();
 
