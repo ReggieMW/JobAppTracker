@@ -1,50 +1,61 @@
 @page "{id:int}"
 @model JobAppTracker.Pages.Jobs.EditModel
 @{
-ViewData["Title"] = "Edit Job";
+    ViewData["Title"] = "Edit Job";
 }
-<h1>Edit Job</h1>
+<h1 class="mb-3">Edit Job</h1>
+
 <form method="post" class="row g-3">
     <input type="hidden" asp-for="Item.AppID" />
+
     <div class="col-md-6">
         <label asp-for="Item.Company" class="form-label"></label>
         <input asp-for="Item.Company" class="form-control" />
         <span asp-validation-for="Item.Company" class="text-danger"></span>
     </div>
+
     <div class="col-md-6">
         <label asp-for="Item.JobTitle" class="form-label"></label>
         <input asp-for="Item.JobTitle" class="form-control" />
         <span asp-validation-for="Item.JobTitle" class="text-danger"></span>
     </div>
+
     <div class="col-md-8">
         <label asp-for="Item.PostingURL" class="form-label"></label>
         <input asp-for="Item.PostingURL" class="form-control" />
     </div>
+
     <div class="col-md-4">
         <label asp-for="Item.Status" class="form-label"></label>
         <select asp-for="Item.Status" class="form-select"
                 asp-items="Html.GetEnumSelectList<JobAppTracker.Models.Job.AppStatus>()"></select>
     </div>
+
     <div class="col-md-4">
         <label asp-for="Item.DateApplied" class="form-label"></label>
         <input asp-for="Item.DateApplied" class="form-control" type="date" />
     </div>
+
     <div class="col-md-8">
         <label asp-for="Item.InterviewAt" class="form-label"></label>
         <input asp-for="Item.InterviewAt" class="form-control" type="datetime-local" />
     </div>
+
     <div class="col-md-6">
         <label asp-for="Item.ContactName" class="form-label"></label>
         <input asp-for="Item.ContactName" class="form-control" />
     </div>
+
     <div class="col-md-6">
         <label asp-for="Item.ContactEmail" class="form-label"></label>
         <input asp-for="Item.ContactEmail" class="form-control" type="email" />
     </div>
+
     <div class="col-12">
         <label asp-for="Item.Notes" class="form-label"></label>
         <textarea asp-for="Item.Notes" class="form-control" rows="4"></textarea>
     </div>
+
     <div class="col-12">
         <button class="btn btn-primary" type="submit">Save</button>
         <a class="btn btn-secondary" asp-page="Index">Cancel</a>
@@ -52,5 +63,5 @@ ViewData["Title"] = "Edit Job";
 </form>
 
 @section Scripts {
-<partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial" />
 }

@@ -6,8 +6,10 @@ namespace JobAppTracker.Pages.Jobs;
 
 public class IndexModel(IJobRepository repo) : PageModel
 {
-    public IEnumerable<Job> Items { get; private set; } = [];
+    public IEnumerable<Job> Items { get; private set; } = Array.Empty<Job>();
 
-    public async Task OnGet()
-        => Items = await repo.GetAllAsync();
+    public async Task OnGetAsync()
+    {
+        Items = await repo.GetAllAsync();
+    }
 }

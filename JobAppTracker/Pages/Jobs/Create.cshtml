@@ -1,47 +1,51 @@
 @page
 @model JobAppTracker.Pages.Jobs.CreateModel
 @{
-ViewData["Title"] = "Add Job";
+    ViewData["Title"] = "Add Job";
 }
-<h1>Add Job</h1>
-<form method="post">
-    <div class="mb-3">
+<h1 class="mb-3">Add Job</h1>
+
+<form method="post" class="row g-3">
+    <div class="col-md-6">
         <label class="form-label">Company</label>
         <input asp-for="Item.Company" class="form-control" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-6">
         <label class="form-label">Job Title</label>
         <input asp-for="Item.JobTitle" class="form-control" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-8">
         <label class="form-label">Posting URL</label>
         <input asp-for="Item.PostingURL" class="form-control" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-4">
         <label class="form-label">Status</label>
         <select asp-for="Item.Status" class="form-select"
                 asp-items="Html.GetEnumSelectList<JobAppTracker.Models.Job.AppStatus>()"></select>
     </div>
-    <div class="mb-3">
+    <div class="col-md-4">
         <label class="form-label">Date Applied</label>
         <input asp-for="Item.DateApplied" class="form-control" type="date" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-8">
         <label class="form-label">Interview At (optional)</label>
         <input asp-for="Item.InterviewAt" class="form-control" type="datetime-local" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-6">
         <label class="form-label">Contact Name</label>
         <input asp-for="Item.ContactName" class="form-control" />
     </div>
-    <div class="mb-3">
+    <div class="col-md-6">
         <label class="form-label">Contact Email</label>
         <input asp-for="Item.ContactEmail" class="form-control" type="email" />
     </div>
-    <div class="mb-3">
+    <div class="col-12">
         <label class="form-label">Notes</label>
         <textarea asp-for="Item.Notes" class="form-control" rows="4"></textarea>
     </div>
-    <button class="btn btn-primary" type="submit">Save</button>
-    <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+
+    <div class="col-12">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-secondary" asp-page="Index">Cancel</a>
+    </div>
 </form>
